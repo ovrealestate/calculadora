@@ -30,23 +30,23 @@ Fondo negro, números blancos y teclas redondas grises y naranjas, inspirados en
 Selecciona ORO, PLATA o ARGOLLAS e ingresa la clave. Los precios cambian al escribir. “Nueva consulta” limpia la clave y conserva el material elegido. Acepta punto o coma decimal, sin separadores de miles. Cero es válido; negativos y texto no lo son. Límite: 30 caracteres en la clave y precio de lista de $999,999,999.
 
 ## Fórmulas centralizadas en app.js
-`RULES` contiene multiplicadores y descuentos; `calculate` aplica el redondeo. Se usan fracciones y BigInt para evitar errores de precisión decimal. Requiere un navegador moderno con soporte BigInt y service workers.
+`RULES` contiene multiplicadores y descuentos; `calculate` utiliza fracciones decimales exactas y BigInt, sin redondeo en ningún paso.
 
-| Material | Precio de lista | Efectivo | Tarjeta |
+| Material | Precio de lista | Primera opción | Segunda opción |
 | --- | --- | --- | --- |
-| ORO | R(clave × 2.9) | R(precio de lista × 0.70) | R(precio de lista × 0.75) |
-| PLATA | R(clave × 255) | R(precio de lista × 0.85) | R(precio de lista × 0.85) |
-| ARGOLLAS | R(clave × 3.2) | R(precio de lista × 0.75) | R(precio de lista × 0.80) |
+| ORO | clave × 2.9 | lista × 0.70 (−30%) | primera opción × 0.95 (+ −5%) |
+| PLATA | clave × 255 | lista × 0.85 (efectivo) | lista × 0.85 (tarjeta) |
+| ARGOLLAS | clave × 3.2 | lista × 0.75 (efectivo) | lista × 0.80 (tarjeta) |
 
-`R` redondea hacia arriba al siguiente importe que termine en 25, 45, 75 o 99 (0 permanece 0). Los descuentos siempre parten del precio de lista YA redondeado. PLATA muestra el precio de lista y los dos precios con el mismo descuento del 15%.
+En ORO el segundo descuento es sucesivo (equivale a un 33.5% total, no a un 35%). La pantalla conserva todos los decimales exactos de cada cálculo, con al menos dos decimales.
 
-Ejemplos con clave 10.01:
-- ORO: lista $45, efectivo $45, tarjeta $45.
-- PLATA: lista $2,575, efectivo $2,199, tarjeta $2,199.
-- ARGOLLAS: lista $45, efectivo $45, tarjeta $45.
+Ejemplo ORO con clave 1795:
+- Precio de lista: $5,205.50.
+- Descuento −30%: $3,643.85.
+- + −5%: $3,461.6575.
 
 ## Actualizar
-Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v6`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
+Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v7`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
 
 ## Comprobar antes de usar
 Prueba los ejemplos anteriores; cambia entre materiales; prueba una clave decimal y “Nueva consulta”. Espera el aviso offline, activa modo avión y recarga. Comprueba la instalación en tus dispositivos iPhone y Android.
@@ -69,3 +69,6 @@ Publica este ZIP completo en el MISMO proyecto de Cloudflare Pages. Abre la dire
 
 ## Versión 5
 PLATA tiene 15% de descuento tanto en efectivo como en tarjeta. Se mantiene el redondeo de la versión 4 y los descuentos de ORO y ARGOLLAS.
+
+## Versión 6
+ORO muestra −30% y un 5% adicional sobre ese resultado. Se elimina el redondeo de todos los materiales y se mantienen las tasas de PLATA y ARGOLLAS.

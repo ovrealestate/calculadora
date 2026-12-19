@@ -32,13 +32,16 @@ function calculate(raw, material) {
   const secondD = material === 'oro' ? firstD * 100n : baseD * 100n;
   return { base: exactDecimal(baseN, baseD), cash: exactDecimal(firstN, firstD), card: exactDecimal(secondN, secondD) };
 }
-if (typeof module !== 'undefined') module.exports = { calculate, RULES, exactDecimal };
+// Redondeo únicamente de presentación, al peso más cercano.
+// La mitad o más sube; los descuentos se calculan con el valor exacto previo.
+function roundForDisplay(value) {
+  const [whole, fraction = ''] = value.split('.');
+  return BigInt(whole) + (fraction && fraction[0] >= '5' ? 1n : 0n);
+}
+if (typeof module !== 'undefined') module.exports = { calculate, RULES, exactDecimal, roundForDisplay };
 if (typeof document !== 'undefined') {
   const $ = id => document.getElementById(id);
-  const format = value => {
-    const [whole, fraction = ''] = value.split('.');
-    return '$' + BigInt(whole).toLocaleString('es-MX') + '.' + fraction.padEnd(2, '0');
-  };
+  const format = value => '$' + roundForDisplay(value).toLocaleString('es-MX');
   const material = () => document.querySelector('[name="material"]:checked').value;
   function render() {
     const kind = material(), rule = RULES[kind];

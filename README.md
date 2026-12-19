@@ -38,15 +38,15 @@ Selecciona ORO, PLATA o ARGOLLAS e ingresa la clave. Los precios cambian al escr
 | PLATA | clave × 255 | lista × 0.85 (efectivo) | lista × 0.85 (tarjeta) |
 | ARGOLLAS | clave × 3.2 | lista × 0.75 (efectivo) | lista × 0.80 (tarjeta) |
 
-En ORO el segundo descuento es sucesivo (equivale a un 33.5% total, no a un 35%). La pantalla conserva todos los decimales exactos de cada cálculo, con al menos dos decimales.
+En ORO el segundo descuento es sucesivo (equivale a un 33.5% total, no a un 35%). Se conservan todos los decimales durante los cálculos. Únicamente se redondea cada importe mostrado al peso entero más cercano (0.50 o más sube).
 
 Ejemplo ORO con clave 1795:
-- Precio de lista: $5,205.50.
-- Descuento −30%: $3,643.85.
-- + −5%: $3,461.6575.
+- Precio de lista: $5,206 (valor exacto $5,205.50).
+- Descuento −30%: $3,644 (valor exacto $3,643.85).
+- + −5%: $3,462 (valor exacto $3,461.6575).
 
 ## Actualizar
-Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v8`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
+Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v9`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
 
 ## Comprobar antes de usar
 Prueba los ejemplos anteriores; cambia entre materiales; prueba una clave decimal y “Nueva consulta”. Espera el aviso offline, activa modo avión y recarga. Comprueba la instalación en tus dispositivos iPhone y Android.
@@ -75,3 +75,6 @@ ORO muestra −30% y un 5% adicional sobre ese resultado. Se elimina el redondeo
 
 ## Versión 7
 Corrección de ejecución de la interfaz, sin cambios a las fórmulas de la versión 6.
+
+## Versión 8
+Únicamente los importes mostrados se redondean al peso más cercano, sin alterar el cálculo exacto ni los descuentos.

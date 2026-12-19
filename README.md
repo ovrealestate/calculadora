@@ -46,7 +46,7 @@ Ejemplo ORO con clave 1795:
 - + −5%: $3,461.6575.
 
 ## Actualizar
-Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v7`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
+Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v8`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
 
 ## Comprobar antes de usar
 Prueba los ejemplos anteriores; cambia entre materiales; prueba una clave decimal y “Nueva consulta”. Espera el aviso offline, activa modo avión y recarga. Comprueba la instalación en tus dispositivos iPhone y Android.
@@ -72,3 +72,6 @@ PLATA tiene 15% de descuento tanto en efectivo como en tarjeta. Se mantiene el r
 
 ## Versión 6
 ORO muestra −30% y un 5% adicional sobre ese resultado. Se elimina el redondeo de todos los materiales y se mantienen las tasas de PLATA y ARGOLLAS.
+
+## Versión 7
+Corrección de ejecución de la interfaz, sin cambios a las fórmulas de la versión 6.

@@ -1,6 +1,6 @@
 # Calculadora de precios — estilo iPhone
 
-PWA móvil en español, sin dependencias, cuentas ni servicios externos. Todos los cálculos se realizan en el dispositivo. Los importes se muestran en pesos con símbolo $. No guarda las claves.
+PWA móvil en español, sin dependencias, cuentas ni servicios externos. Todos los cálculos se realizan en el dispositivo. Los importes se muestran en pesos con símbolo $. El carrito activo (nombre, clave, material y precio seleccionado) se guarda localmente en ese mismo dispositivo hasta AC/Nueva venta.
 
 ## Abrir en VS Code
 1. Descomprime el ZIP en una carpeta y abre esa carpeta en VS Code.
@@ -24,10 +24,10 @@ Documentación oficial: https://developers.cloudflare.com/pages/get-started/dire
 - Abre una vez con internet y espera “Lista para usar sin conexión”. Después funciona en modo avión, incluso al cerrarla y volverla a abrir, mientras el navegador conserve los datos del sitio. Si se borran, abre nuevamente con internet.
 
 ## Diseño
-Fondo negro, números blancos y teclas redondas grises y naranjas, inspirados en la calculadora de iPhone. Usa el teclado numérico en pantalla. Las teclas ORO, PLATA y ARGOLLAS seleccionan el material; AC / Nueva consulta limpia la clave; ⌫ borra el último dígito. El cálculo se actualiza al escribir, y = confirma.
+Fondo negro, números blancos y teclas redondas grises y naranjas, inspirados en la calculadora de iPhone. Usa el teclado numérico en pantalla. Las teclas ORO, PLATA y ARGOLLAS seleccionan el material; AC / Nueva venta vacía el carrito con confirmación (o permite limpiar solo la clave); ⌫ borra el último dígito. El cálculo se actualiza al escribir, + agrega un producto y = abre el resumen.
 
 ## Uso
-Selecciona ORO, PLATA o ARGOLLAS e ingresa la clave. Los precios cambian al escribir. “Nueva consulta” limpia la clave y conserva el material elegido. Acepta punto o coma decimal, sin separadores de miles. Cero es válido; negativos y texto no lo son. Límite: 30 caracteres en la clave y precio de lista de $999,999,999.
+Selecciona ORO, PLATA o ARGOLLAS e ingresa la clave. Los precios cambian al escribir. “AC / Nueva venta” permite limpiar la clave o vaciar el carrito con confirmación. Acepta punto o coma decimal, sin separadores de miles. Cero es válido; negativos y texto no lo son. Límite: 30 caracteres en la clave y precio de lista de $999,999,999.
 
 ## Fórmulas centralizadas en app.js
 `RULES` contiene multiplicadores y descuentos; `calculate` utiliza fracciones decimales exactas y BigInt, sin redondeo en ningún paso.
@@ -46,7 +46,7 @@ Ejemplo ORO con clave 1795:
 - + −5%: $3,462 (valor exacto $3,461.6575).
 
 ## Actualizar
-Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v9`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
+Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v10`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
 
 ## Comprobar antes de usar
 Prueba los ejemplos anteriores; cambia entre materiales; prueba una clave decimal y “Nueva consulta”. Espera el aviso offline, activa modo avión y recarga. Comprueba la instalación en tus dispositivos iPhone y Android.
@@ -78,3 +78,10 @@ Corrección de ejecución de la interfaz, sin cambios a las fórmulas de la vers
 
 ## Versión 8
 Únicamente los importes mostrados se redondean al peso más cercano, sin alterar el cálculo exacto ni los descuentos.
+
+## Versión 9 · Carrito y cotizaciones
+1. Escribe la clave y selecciona el material.
+2. Pulsa +, captura un nombre y elige uno de los tres precios. El producto se agrega como una pieza y se limpia la clave.
+3. Pulsa = o la franja del carrito para abrir el resumen. Edita o elimina cualquier línea; se puede deshacer la última eliminación.
+4. El total es la suma de los precios enteros mostrados. El carrito permanece en el almacenamiento local del dispositivo hasta AC / Nueva venta (con confirmación).
+5. WhatsApp abre un borrador con nombres, precios y total; no incluye claves internas. La opción Copiar cotización prepara el mismo texto.

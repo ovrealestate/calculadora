@@ -34,19 +34,19 @@ Selecciona ORO, PLATA o ARGOLLAS e ingresa la clave. Los precios cambian al escr
 
 | Material | Precio de lista | Efectivo | Tarjeta |
 | --- | --- | --- | --- |
-| ORO | techo(clave × 2.9) | techo(precio de lista × 0.70) | techo(precio de lista × 0.75) |
-| PLATA | techo(clave × 255) | Sin descuento | Sin descuento |
-| ARGOLLAS | techo(clave × 3.2) | techo(precio de lista × 0.75) | techo(precio de lista × 0.80) |
+| ORO | R(clave × 2.9) | R(precio de lista × 0.70) | R(precio de lista × 0.75) |
+| PLATA | R(clave × 255) | R(precio de lista × 0.85) | R(precio de lista × 0.85) |
+| ARGOLLAS | R(clave × 3.2) | R(precio de lista × 0.75) | R(precio de lista × 0.80) |
 
-`techo` redondea hacia arriba al peso entero; un entero permanece igual. Los descuentos siempre parten del precio de lista YA redondeado. PLATA muestra solamente un precio final.
+`R` redondea hacia arriba al siguiente importe que termine en 25, 45, 75 o 99 (0 permanece 0). Los descuentos siempre parten del precio de lista YA redondeado. PLATA muestra el precio de lista y los dos precios con el mismo descuento del 15%.
 
 Ejemplos con clave 10.01:
-- ORO: lista $30, efectivo $21, tarjeta $23.
-- PLATA: precio final $2,553.
-- ARGOLLAS: lista $33, efectivo $25, tarjeta $27.
+- ORO: lista $45, efectivo $45, tarjeta $45.
+- PLATA: lista $2,575, efectivo $2,199, tarjeta $2,199.
+- ARGOLLAS: lista $45, efectivo $45, tarjeta $45.
 
 ## Actualizar
-Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v4`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
+Edita los archivos, cambia el nombre `CACHE` en `sw.js` (por ejemplo a `calculadora-precios-v6`) y carga de nuevo la carpeta completa desde una nueva implementación del mismo proyecto Pages. Con internet, abre la app para que descargue la actualización; cierra todas sus ventanas y pestañas y vuelve a abrirla para activar la nueva versión. La nueva versión se activa automáticamente al descargar todos los archivos.
 
 ## Comprobar antes de usar
 Prueba los ejemplos anteriores; cambia entre materiales; prueba una clave decimal y “Nueva consulta”. Espera el aviso offline, activa modo avión y recarga. Comprueba la instalación en tus dispositivos iPhone y Android.
@@ -66,3 +66,6 @@ No requiere un proceso de build. No incluye analítica ni envía claves a ningú
 Interfaz negra estilo iPhone que se ajusta proporcionalmente al ancho y alto disponibles. La ayuda e instalación están en el botón ?. En horizontal o con una ventana muy pequeña las teclas se reducen: se recomienda posición vertical para comodidad. Se mantiene habilitado el zoom de accesibilidad.
 
 Publica este ZIP completo en el MISMO proyecto de Cloudflare Pages. Abre la dirección con internet y recarga; esta versión activa automáticamente su caché nuevo. Si vienes de una versión anterior, cierra y vuelve a abrir la app una vez para cargar el nuevo diseño. El ZIP local por sí solo no cambia un sitio ya publicado.
+
+## Versión 5
+PLATA tiene 15% de descuento tanto en efectivo como en tarjeta. Se mantiene el redondeo de la versión 4 y los descuentos de ORO y ARGOLLAS.

@@ -2,10 +2,18 @@
 // Única fuente de fórmulas. Multiplicadores como fracciones exactas.
 const RULES = Object.freeze({
   oro: Object.freeze({ numerator: 29n, denominator: 10n, cashDiscount: 30, cardDiscount: 25 }),
-  plata: Object.freeze({ numerator: 255n, denominator: 1n, cashDiscount: 0, cardDiscount: 0 }),
+  plata: Object.freeze({ numerator: 255n, denominator: 1n, cashDiscount: 15, cardDiscount: 15 }),
   argollas: Object.freeze({ numerator: 32n, denominator: 10n, cashDiscount: 25, cardDiscount: 20 })
 });
-const ceilDiv = (n, d) => (n + d - 1n) / d;
+function roundPrice(n, d = 1n) {
+  if (n === 0n) return 0n;
+  const hundred = (n / (d * 100n)) * 100n;
+  for (const ending of [25n, 45n, 75n, 99n]) {
+    const candidate = hundred + ending;
+    if (candidate * d >= n) return candidate;
+  }
+  return hundred + 125n;
+}
 function calculate(raw, material) {
   const value = String(raw).trim().replace(',', '.');
   if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) throw new Error('Ingresa una clave válida, por ejemplo 125.50.');
@@ -16,11 +24,11 @@ function calculate(raw, material) {
   const rule = RULES[material];
   if (!rule) throw new Error('Selecciona un material.');
   // BigInt evita errores de coma flotante (por ejemplo, centavos fantasma).
-  const base = ceilDiv(numerator * rule.numerator, denominator * rule.denominator);
+  const base = roundPrice(numerator * rule.numerator, denominator * rule.denominator);
   if (base > 999999999n) throw new Error('El precio excede el máximo de $999,999,999. Revisa la clave.');
-  return { base, cash: ceilDiv(base * BigInt(100-rule.cashDiscount), 100n), card: ceilDiv(base * BigInt(100-rule.cardDiscount), 100n) };
+  return { base, cash: roundPrice(base * BigInt(100-rule.cashDiscount), 100n), card: roundPrice(base * BigInt(100-rule.cardDiscount), 100n) };
 }
-if (typeof module !== 'undefined') module.exports = { calculate, RULES };
+if (typeof module !== 'undefined') module.exports = { calculate, RULES, roundPrice };
 if (typeof document !== 'undefined') {
   const $ = id => document.getElementById(id);
   const format = value => '$' + value.toLocaleString('es-MX');
@@ -28,9 +36,10 @@ if (typeof document !== 'undefined') {
   function render() {
     const kind = material(), rule = RULES[kind];
     $('material-name').textContent = kind.toUpperCase();
-    $('discounts').hidden = kind === 'plata';
-    $('silver-note').hidden = kind !== 'plata';
-    $('base-label').textContent = kind === 'plata' ? 'Precio final' : 'Precio de lista';
+    const hasDiscounts = rule.cashDiscount > 0 || rule.cardDiscount > 0;
+    $('discounts').hidden = !hasDiscounts;
+    $('silver-note').hidden = hasDiscounts;
+    $('base-label').textContent = hasDiscounts ? 'Precio de lista' : 'Precio final';
     $('cash-discount').textContent = '−' + rule.cashDiscount + '%';
     $('card-discount').textContent = '−' + rule.cardDiscount + '%';
     $('error').hidden = true;

@@ -237,7 +237,7 @@ if (typeof document !== 'undefined') {
     $('item-name').value = existing ? existing.name : '';
     $('item-code').value = code;
     $('item-material').value = kind;
-    populateOptions(existing ? existing.option : preferredOption);
+    populateOptions(existing ? existing.option : (kind === 'oro' ? 'card' : preferredOption));
     if (from === 'cart') closeModal(cartDialog);
     showModal(itemDialog);
     $('item-name').focus();
